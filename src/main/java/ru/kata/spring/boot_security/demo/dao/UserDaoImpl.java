@@ -22,7 +22,14 @@ public class UserDaoImpl implements UserDao {
 
     @Override
     public User getUserById(Long id) {
-        return entityManager.find(User.class, id);
+        try {
+            return entityManager.createQuery(
+                            "select u from User u left join fetch u.roles where u.id = :id", User.class)
+                    .setParameter("id", id)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
     }
 
     @Override
@@ -55,6 +62,7 @@ public class UserDaoImpl implements UserDao {
         }
     }
 }
+
 
 
 

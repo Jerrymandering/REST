@@ -1,57 +1,18 @@
 package ru.kata.spring.boot_security.demo.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import ru.kata.spring.boot_security.demo.model.User;
-import ru.kata.spring.boot_security.demo.service.RoleService;
-import ru.kata.spring.boot_security.demo.service.UserService;
-
-import java.security.Principal;
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
 
-    private final UserService userService;
-    private final RoleService roleService;
-
-    public AdminController(UserService userService, RoleService roleService) {
-        this.userService = userService;
-        this.roleService = roleService;
-    }
-
     @GetMapping
-    public String showAdminPanel(Principal principal, Model model) {
-        model.addAttribute("currentUser", userService.findByUsername(principal.getName()));
-        model.addAttribute("users", userService.getAllUsers());
-        model.addAttribute("newUser", new User());
-        model.addAttribute("allRoles", roleService.getAllRoles());
+    public String showAdminPanel() {
         return "admin";
     }
-
-    @PostMapping
-    public String createUser(@ModelAttribute("newUser") User user,
-                             @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
-        user.setRoles(roleService.getRolesByIds(roleIds));
-        userService.saveUser(user);
-        return "redirect:/admin";
-    }
-
-    @PostMapping("/edit")
-    public String updateUser(@ModelAttribute("user") User user,
-                             @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
-        user.setRoles(roleService.getRolesByIds(roleIds));
-        userService.updateUser(user);
-        return "redirect:/admin";
-    }
-
-    @PostMapping("/delete")
-    public String deleteUser(@RequestParam("id") Long id) {
-        userService.deleteUser(id);
-        return "redirect:/admin";
-    }
 }
+
 
 

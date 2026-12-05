@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
+<<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
       xmlns:sec="https://thymeleaf.org"
       lang="en">
 <head>
@@ -13,9 +13,9 @@
 <!-- Top dark navbar -->
 <nav class="navbar navbar-dark bg-dark d-flex justify-content-between px-3">
     <span class="navbar-text text-white">
-        <strong th:text="${user.email}">user@mail.ru</strong>
+        <strong id="header-email"></strong>
         <span> with roles: </span>
-        <span th:text="${user.rolesString}">USER</span>
+        <span id="header-roles"></span>
     </span>
     <form th:action="@{/logout}" method="post" class="mb-0">
         <button type="submit" class="btn btn-link text-secondary p-0 text-decoration-none">Logout</button>
@@ -54,15 +54,8 @@
                             <th>Role</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        <tr>
-                            <td th:text="${user.id}"></td>
-                            <td th:text="${user.name}"></td>
-                            <td th:text="${user.lastName}"></td>
-                            <td th:text="${user.age}"></td>
-                            <td th:text="${user.email}"></td>
-                            <td th:text="${user.rolesString}"></td>
-                        </tr>
+                        <tbody id="user-info-body">
+                        <!-- Filled via JS -->
                         </tbody>
                     </table>
                 </div>
@@ -73,7 +66,9 @@
 
 <script th:src="@{/webjars/jquery/3.5.1/jquery.slim.min.js}"></script>
 <script th:src="@{/webjars/bootstrap/4.6.2/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
 </body>
 </html>
+
 
 
